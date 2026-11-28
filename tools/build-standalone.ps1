@@ -70,23 +70,39 @@ try {
         '^https://github\.com/mrdoob/three\.js/blob/dev/LICENSE$',
         '^http://www\.w3\.org/1999/xhtml$'
     )
+    # 注释内判定：取匹配位置往前最近的 /* 和 */，前者更近就落在块注释里（JS 块注释不嵌套，够用）。
+    # 不用「先删注释再数」那种写法：minified 代码里字符串/正则含 /* 时会把大段代码误删，数出来反而不准
+    function Test-InBlockComment {
+        param([string]$Text, [int]$Index)
+        $open = $Text.LastIndexOf('/*', $Index)
+        $close = $Text.LastIndexOf('*/', $Index)
+        return ($open -ge 0 -and $open -gt $close)
+    }
+
     $urls = [regex]::Matches($final, 'https?://[^\s"'')<>]*')
     $bad = @()
-    $kept = @()
+    $codeUrls = @()
+    $urlReport = @()
+    $idx = 0
     foreach ($m in $urls) {
+        $idx += 1
         $okUrl = $false
         foreach ($p in $allow) { if ($m.Value -match $p) { $okUrl = $true } }
-        if ($okUrl) { $kept += $m.Value } else { $bad += $m.Value }
+        if (-not $okUrl) { $bad += $m.Value }
+        $isComment = Test-InBlockComment -Text $final -Index $m.Index
+        if (-not $isComment) { $codeUrls += $m.Value }
+        $ctxStart = [Math]::Max(0, $m.Index - 36)
+        $ctx = ($final.Substring($ctxStart, [Math]::Min(84, $final.Length - $ctxStart)) -replace '\s+', ' ')
+        $urlReport += ('    第 {0} 处（{1}）：…{2}…' -f $idx, $(if ($isComment) { '注释里' } else { '代码字符串' }), $ctx)
     }
     if ($bad.Count -gt 0) { throw ("自检失败：$($bad.Count) 处非白名单联网地址：" + (($bad | Select-Object -Unique) -join ' | ')) }
-
-    $noComment = [regex]::Replace($final, '(?s)/\*.*?\*/', '')
-    $noComment += [regex]::Replace($final, '(?m)^\s*//.*$', '')
-    $urlNoComment = ([regex]::Matches($noComment, 'https?://')).Count
+    # 「注释除外」的硬判据：既不在注释里、又不是白名单常量的，必须为 0
+    $hardBad = @($codeUrls | Where-Object { $_ -notmatch '^http://www\.w3\.org/1999/xhtml$' })
+    if ($hardBad.Count -gt 0) { throw ("自检失败：代码里有 $($hardBad.Count) 处联网地址：" + ($hardBad -join ' | ')) }
 
     'OK  dist/standalone.html = {0:N1} KB（内联的 bundle = {1:N1} KB）' -f $outKB, $bundleKB
-    'OK  自检 <script src= 共 {0} 处；https?:// 共 {1} 处（去掉注释后 {2} 处，全部命中白名单）' -f $extSrc, $urls.Count, $urlNoComment
-    foreach ($k in ($kept | Select-Object -Unique)) { '    白名单命中：{0}' -f $k }
+    'OK  自检 <script src= 共 {0} 处（要求 0）；https?:// 共 {1} 处，注释外 {2} 处' -f $extSrc, $urls.Count, $codeUrls.Count
+    $urlReport | ForEach-Object { $_ }
     if ($outKB -ge 900) { 'WARN 体积 {0:N1} KB 已超 900 KB 目标' -f $outKB }
 
     # ⑥ -Verify：真渲染一遍再交（只看“文件生成成功”不算数）

@@ -26,6 +26,14 @@
 - 场景口径：300 m × 派生进深 `D = 40.5 + P04 + P03`（默认 50 m = 1.5 ha）；河道水面宽 40 m **示意非实测**。
 - 本机环境坑：**没有 `pwsh`**（用 `powershell.exe -File`）；**有 RTX 4070**（出图走 `--use-angle=d3d11`，别再用 `--disable-gpu` 出图）。
 
+## 2.0 在线地址（2026-11-28 上线）
+
+- **线上**：<https://starlit-voyager-ship.github.io/blue-green-between/>
+- **仓库**：<https://github.com/Starlit-Voyager-ship/blue-green-between>（public，main 分支根目录发布）
+- 发布方式：`git push` 到 main → GitHub Pages 自动重建（约 40 秒）；验证口径 = `degraded=false` + `trees=336` 的控制台行
+- 单文件分发：`dist/standalone.html`（612 KB，微信/邮件发一个文件即可）
+- 凭证：走 Windows 凭据管理器 `git:https://github.com`（账号 `Starlit-Voyager-ship`），**没有**任何 token 写进本项目文件
+
 ## 2.1 交付物指针
 
 | 要什么 | 在哪 |

@@ -6,11 +6,13 @@
 
 | 项 | 内容 |
 |---|---|
-| 在做 | **001 三维可交互场景：已交付**（T-001 ~ T-008 全部完成） |
-| 下一步 | 用户试用反馈 → 需要就开 002（可选：立面/夜景增强、真实河宽校核、导出视频） |
+| 在做 | **001 三维可交互场景：已交付 + 已上线** |
+| 在线地址 | **https://starlit-voyager-ship.github.io/blue-green-between/** |
+| 仓库 | https://github.com/Starlit-Voyager-ship/blue-green-between（public / main / 根目录发布） |
+| 下一步 | 用户试用反馈 → 需要就开 002 |
 | 阻塞 | 无 |
 | 团队规模 | 精简三人（设计 + 实现 + 审查）+ 检索 |
-| 交付形态 | 双击 `D:\Download\毕设\index.html`；`dist/bundle.js` 598.2 KB |
+| 交付形态 | ① 在线网址 ② 双击 `index.html`（+`dist/bundle.js`）③ 单文件 `dist/standalone.html` 612 KB |
 
 ## 审查结论（T-006，2026-11-28）
 
