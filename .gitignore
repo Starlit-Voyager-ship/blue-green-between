@@ -1,0 +1,20 @@
+# 通用
+.DS_Store
+*.log
+.env
+*.local
+
+# 依赖
+node_modules/
+
+# 上一单（T-004）的取证物，不进版本库
+sandbox/
+
+# 构建中间产物
+# 注意：dist/ 是交付物，不能忽略 —— 用户双击的 index.html 依赖 dist/bundle.js
+build/
+_tmp/
+
+# 截图与日志（交付证据里贴路径，不塞进仓库）
+docs/shots/
+_shots/

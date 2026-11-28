@@ -1,0 +1,4 @@
+# pnpm 11.x 起不再读 package.json 的 pnpm 字段，构建脚本白名单必须写在这里
+# 依据：docs/team/实现.md·B 类第 1 条（2026-11-28 ERR_PNPM_IGNORED_BUILDS）
+onlyBuiltDependencies:
+  - esbuild

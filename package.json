@@ -1,0 +1,17 @@
+{
+  "name": "bluegreen-scene",
+  "private": true,
+  "version": "1.0.0",
+  "description": "毕设《蓝绿之间——亮马河蓝色港湾段滨水绿地景观设计》三维可交互场景（离线单文件）",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --outfile=dist/bundle.js --target=chrome100",
+    "smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/smoke.ps1"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}
